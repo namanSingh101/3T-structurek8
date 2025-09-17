@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Random Quote</title>
+</head>
+<body>
+  <h1>Quote Generator</h1>
+  <button onclick="getQuote()">Get Quote</button>
+  <p id="quote"></p>
+  <script>
+    async function getQuote() {
+      let res = await fetch("/api/quote");   
+      let data = await res.json();
+      document.getElementById("quote").innerText = data.quote;
+    }
+  </script>
+</body>
+</html>
